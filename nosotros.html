@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nosotros | Academia del Mate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="hstyles.css" />
+  <link rel="icon" href="./assets/Logo/Favicon.png" />
+</head>
+<body>
+  <nav>
+    <a href="home.html" class="nav-logo"><img src="./assets/Logo/Logo-Top.png" alt="" class="nav-logo-img">Academia Del Mate</a>
+    <ul class="nav-links">
+      <li><a href="home.html">Inicio</a></li>
+      <li><a href="productos.html">Productos</a></li>
+      <li><a href="promos.html">Promos</a></li>
+      <li><a href="carrito.html">Carrito <span id="cart-count" style="display:none;">(0)</span></a></li>
+    </ul>
+    <span class="nav-cart"><a href="carrito.html" style="color:white;text-decoration:none;">🛒</a></span>
+  </nav>
+
+  <section style="text-align:center;padding:100px 5%;background:var(--beige);min-height:60vh;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--verde);margin-bottom:1rem;">Sobre Nosotros</h2>
+    <p style="color:var(--texto-suave);font-size:1rem;max-width:600px;margin:0 auto 1.5rem;line-height:1.8;">
+      En Academia del Mate somos apasionados por la cultura del mate. Seleccionamos los mejores productos para que disfrutes de esta tradición argentina en cada momento.
+    </p>
+    <p style="color:var(--texto-suave);font-size:1rem;max-width:600px;margin:0 auto;line-height:1.8;">
+      Trabajamos con las mejores marcas y productores para ofrecerte mates, yerbas, termos, bombillas y materas de la más alta calidad.
+    </p>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="home.html" class="nav-logo">Academia Del Mate</a>
+        <p>© 2026 Academia del Mate.<br>Todos los derechos reservados.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="home.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="promos.html">Promos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul class="footer-contacto">
+          <li> laacademiadelmate@gmail.com</li>
+          <li> 11 1234 5678</li>
+          <li> Buenos Aires, Argentina</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">Hecho con  en Buenos Aires</div>
+  </footer>
+
+  <script>
+    function actualizarContadorCarrito() {
+      const carrito = JSON.parse(sessionStorage.getItem("carrito") || "[]");
+      const cartCount = document.getElementById("cart-count");
+      if (carrito.length > 0) {
+        const total = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+        cartCount.textContent = `(${total})`;
+        cartCount.style.display = "inline";
+      } else { cartCount.style.display = "none"; }
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!sessionStorage.getItem("nombreUsuario")) { window.location.href = "home.html"; return; }
+      actualizarContadorCarrito();
+    });
+  </script>
+</body>
+</html>

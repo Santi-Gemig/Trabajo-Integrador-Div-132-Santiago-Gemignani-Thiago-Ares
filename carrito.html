@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito | Academia del Mate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="hstyles.css" />
+  <link rel="icon" href="./assets/Logo/Favicon.png" />
+  <style>
+    .carrito-container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 30px;
+    }
+
+    .carrito-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--beige-oscuro);
+    }
+
+    .carrito-item:last-child { border-bottom: none; }
+
+    .carrito-item-img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: var(--beige-oscuro);
+    }
+
+    .carrito-item-info {
+      flex: 1;
+      padding: 0 15px;
+    }
+
+    .carrito-item-info h4 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+    }
+
+    .carrito-item-info p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--verde);
+      font-weight: 700;
+    }
+
+    .carrito-item-cantidad {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .carrito-item-cantidad button {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--beige-oscuro);
+      background: var(--blanco);
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carrito-item-cantidad button:hover { background: var(--beige-oscuro); }
+
+    .carrito-item-cantidad span {
+      font-weight: 700;
+      font-size: 1rem;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .carrito-item-eliminar {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #c0392b;
+      margin-left: 10px;
+    }
+
+    .carrito-total {
+      text-align: right;
+      padding: 20px 0 0;
+      border-top: 2px solid var(--beige-oscuro);
+      margin-top: 10px;
+    }
+
+    .carrito-total h3 {
+      font-size: 1.4rem;
+      color: var(--verde);
+    }
+
+    .carrito-acciones {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .carrito-vacio {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .carrito-vacio p { font-size: 1.1rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="home.html" class="nav-logo"><img src="./assets/Logo/Logo-Top.png" alt="" class="nav-logo-img">Academia Del Mate</a>
+    <ul class="nav-links">
+      <li><a href="home.html">Inicio</a></li>
+      <li><a href="productos.html">Productos</a></li>
+      <li><a href="promos.html">Promos</a></li>
+      <li><a href="carrito.html">Carrito <span id="cart-count" style="display:none;">(0)</span></a></li>
+    </ul>
+    <span class="nav-cart"><a href="carrito.html" style="color:white;text-decoration:none;">🛒</a></span>
+  </nav>
+
+  <section class="productos">
+    <h2 class="section-title">Tu Carrito</h2>
+
+    <div class="carrito-container" id="carrito-container">
+      <div class="carrito-vacio" id="carrito-vacio">
+        <p>Tu carrito está vacío</p>
+        <a href="productos.html" class="btn-primary">Ver Productos</a>
+      </div>
+
+      <div id="carrito-contenido" style="display:none;">
+        <div id="carrito-items"></div>
+
+        <div class="carrito-total">
+          <h3 id="carrito-total-texto">Total: $0</h3>
+        </div>
+
+        <div class="carrito-acciones">
+          <a href="productos.html" class="btn-outline">Seguir Comprando</a>
+          <button class="btn-primary" id="btn-confirmar-compra">Confirmar Compra</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+  <script>
+    function actualizarContadorCarrito() {
+      const carrito = JSON.parse(sessionStorage.getItem("carrito") || "[]");
+      const cartCount = document.getElementById("cart-count");
+      if (carrito.length > 0) {
+        const total = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+        cartCount.textContent = `(${total})`;
+        cartCount.style.display = "inline";
+      } else {
+        cartCount.style.display = "none";
+      }
+    }
+
+    function renderizarCarrito() {
+      const carrito = JSON.parse(sessionStorage.getItem("carrito") || "[]");
+      const vacio = document.getElementById("carrito-vacio");
+      const contenido = document.getElementById("carrito-contenido");
+      const items = document.getElementById("carrito-items");
+
+      if (carrito.length === 0) {
+        vacio.style.display = "block";
+        contenido.style.display = "none";
+        return;
+      }
+
+      vacio.style.display = "none";
+      contenido.style.display = "block";
+
+      let html = "";
+      let totalGeneral = 0;
+
+      carrito.forEach((producto, index) => {
+        const subtotal = producto.precio * producto.cantidad;
+        totalGeneral += subtotal;
+
+        html += `
+          <div class="carrito-item">
+            <img class="carrito-item-img" src="${producto.imagen}" alt="${producto.nombre}">
+            <div class="carrito-item-info">
+              <h4>${producto.nombre}</h4>
+              <p>$${producto.precio.toFixed(2)}</p>
+            </div>
+            <div class="carrito-item-cantidad">
+              <button class="btn-restar" data-index="${index}">−</button>
+              <span>${producto.cantidad}</span>
+              <button class="btn-sumar" data-index="${index}">+</button>
+            </div>
+            <button class="carrito-item-eliminar" data-index="${index}">✕</button>
+          </div>
+        `;
+      });
+
+      items.innerHTML = html;
+      document.getElementById("carrito-total-texto").textContent = `Total: $${totalGeneral.toFixed(2)}`;
+
+      document.querySelectorAll(".btn-sumar").forEach(btn => {
+        btn.addEventListener("click", function() {
+          const idx = Number(this.dataset.index);
+          let carrito = JSON.parse(sessionStorage.getItem("carrito") || "[]");
+          carrito[idx].cantidad += 1;
+          sessionStorage.setItem("carrito", JSON.stringify(carrito));
+          actualizarContadorCarrito();
+          renderizarCarrito();
+        });
+      });
+
+      document.querySelectorAll(".btn-restar").forEach(btn => {
+        btn.addEventListener("click", function() {
+          const idx = Number(this.dataset.index);
+          let carrito = JSON.parse(sessionStorage.getItem("carrito") || "[]");
+          if (carrito[idx].cantidad > 1) {
+            carrito[idx].cantidad -= 1;
+          } else {
+            carrito.splice(idx, 1);
+          }
+          sessionStorage.setItem("carrito", JSON.stringify(carrito));
+          actualizarContadorCarrito();
+          renderizarCarrito();
+        });
+      });
+
+      document.querySelectorAll(".carrito-item-eliminar").forEach(btn => {
+        btn.addEventListener("click", function() {
+          const idx = Number(this.dataset.index);
+          let carrito = JSON.parse(sessionStorage.getItem("carrito") || "[]");
+          carrito.splice(idx, 1);
+          sessionStorage.setItem("carrito", JSON.stringify(carrito));
+          actualizarContadorCarrito();
+          renderizarCarrito();
+        });
+      });
+    }
+
+    document.getElementById("btn-confirmar-compra")?.addEventListener("click", async function() {
+      const nombreUsuario = sessionStorage.getItem("nombreUsuario");
+      if (!nombreUsuario) {
+        alert("Debés ingresar tu nombre primero");
+        window.location.href = "home.html";
+        return;
+      }
+
+      const carrito = JSON.parse(sessionStorage.getItem("carrito") || "[]");
+      if (carrito.length === 0) {
+        alert("El carrito está vacío");
+        return;
+      }
+
+      const precioTotal = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+
+      // 1. POST a ventas
+      try {
+        const response = await fetch("http://localhost:3000/api/sales", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nombre_usuario: nombreUsuario,
+            productos: carrito,
+            precio_total: precioTotal
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          alert("Error al registrar la venta: " + result.message);
+          return;
+        }
+
+        console.log("Venta registrada:", result);
+
+        // 2. Imprimir ticket PDF
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        let y = 40;
+
+        doc.setFontSize(28);
+        doc.text("Ticket de Compra", 40, y);
+        y += 20;
+
+        doc.setFontSize(14);
+        doc.text(`Cliente: ${nombreUsuario}`, 40, y);
+        y += 12;
+        doc.text(`Fecha: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`, 40, y);
+        y += 25;
+
+        doc.setFontSize(16);
+        doc.text("Productos:", 40, y);
+        y += 15;
+
+        doc.setFontSize(12);
+        carrito.forEach(producto => {
+          doc.text(`${producto.nombre} x${producto.cantidad}  =  $${(producto.precio * producto.cantidad).toFixed(2)}`, 40, y);
+          y += 10;
+        });
+
+        y += 10;
+        doc.setFontSize(18);
+        doc.text(`Total: $${precioTotal.toFixed(2)}`, 40, y);
+        y += 20;
+
+        doc.setFontSize(10);
+        doc.text("¡Gracias por tu compra! - Academia del Mate", 40, y);
+
+        doc.save(`pedido-${nombreUsuario}-${new Date().toISOString().slice(0,10)}.pdf`);
+
+        // 3. Limpiar carrito y redirigir
+        sessionStorage.removeItem("carrito");
+        actualizarContadorCarrito();
+        alert("¡Compra realizada con éxito!");
+        window.location.href = "home.html";
+
+      } catch (error) {
+        console.error("Error en la compra:", error);
+        alert("Error de conexión con el servidor");
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!sessionStorage.getItem("nombreUsuario")) {
+        window.location.href = "home.html";
+        return;
+      }
+      actualizarContadorCarrito();
+      renderizarCarrito();
+    });
+  </script>
+</body>
+</html>

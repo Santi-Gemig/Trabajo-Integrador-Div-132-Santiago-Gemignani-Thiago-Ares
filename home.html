@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia del Mate – Todo para tus mejores momentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="hstyles.css">
+  <link rel="icon" href="./assets/Logo/Favicon.png">
+</head>
+<body>
+
+  <nav>
+    <a href="home.html" class="nav-logo"><img src="./assets/Logo/Logo-Top.png" alt="" class="nav-logo-img">Academia Del Mate</a>
+    <ul class="nav-links">
+      <li><a href="home.html">Inicio</a></li>
+      <li><a href="productos.html">Productos</a></li>
+      <li><a href="promos.html">Promos</a></li>
+      <li><a href="carrito.html">Carrito <span id="cart-count" style="display:none;">(0)</span></a></li>
+    </ul>
+    <span class="nav-cart">
+      <a href="carrito.html" style="color:white;text-decoration:none;">🛒</a>
+    </span>
+  </nav>
+
+  <!-- BIENVENIDA -->
+  <section class="bienvenida" id="bienvenida">
+    <div class="bienvenida-card">
+      <h2>Bienvenido a<br>Academia del Mate</h2>
+      <p>Ingresá tu nombre para comenzar a comprar</p>
+      <form id="welcome-form">
+        <input type="text" id="nombre-input" placeholder="Tu nombre..." required minlength="2">
+        <button type="submit" class="btn-primary">Comenzar</button>
+      </form>
+      <p id="welcome-error" class="mensaje mensaje-error" style="display:none;"></p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL (oculto hasta que ingrese nombre) -->
+  <div id="contenido-principal" style="display:none;">
+
+  <!-- Banner -->
+  <section class="banner-principal" id="banner-principal">
+    <div class="banner-texto">
+      <h1 id="banner-saludo">TODO PARA<br>TUS MEJORES<br>MOMENTOS</h1>
+      <p>Productos seleccionados para<br>acompañar tu día a día.</p>
+      <div class="banner-botones">
+        <a href="productos.html" class="btn-primary">Ver Productos</a>
+      </div>
+    </div>
+    <div class="banner-imagen">
+      <img src="./assets/Logo/Messi hero.png" alt="Messi" class="banner-img">
+    </div>
+  </section>
+
+  <!-- PRODUCTOS DESTACADOS -->
+  <section class="productos" id="productos">
+    <h2 class="section-title">Productos</h2>
+    <div class="productos-grid">
+
+      <a href="productos.html" class="producto-card" style="text-decoration:none;color:inherit;">
+        <img class="producto-img" src="./assets/Mates/Portada.png"></img>
+        <span class="producto-nombre">Mate</span>
+        <span class="btn-ver-mas">Ver más</span>
+      </a>
+
+      <a href="productos.html" class="producto-card" style="text-decoration:none;color:inherit;">
+        <img class="producto-img" src="./assets/Yerbas/Canarias-removebg-preview.png"></img>
+        <span class="producto-nombre">Yerba</span>
+        <span class="btn-ver-mas">Ver más</span>
+      </a>
+
+      <a href="productos.html" class="producto-card" style="text-decoration:none;color:inherit;">
+        <img class="producto-img" src="./assets/Termos/Termo portada.png"></img>
+        <span class="producto-nombre">Termos</span>
+        <span class="btn-ver-mas">Ver más</span>
+      </a>
+
+      <a href="productos.html" class="producto-card" style="text-decoration:none;color:inherit;">
+        <img class="producto-img" src="./assets/Bombillas/Bombilla portada.png"></img>
+        <span class="producto-nombre">Bombillas</span>
+        <span class="btn-ver-mas">Ver más</span>
+      </a>
+
+      <a href="productos.html" class="producto-card" style="text-decoration:none;color:inherit;">
+        <img class="producto-img" src="./assets/Materas/Matera portada.png"></img>
+        <span class="producto-nombre">Materas</span>
+        <span class="btn-ver-mas">Ver más</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- PROMOS BANNER -->
+  <div class="promos-wrapper">
+    <div class="promos-banner" id="promos">
+      <div class="promos-texto">
+        <h2>PROMOS<br><span>ESPECIALES</span></h2>
+        <p>Descubrí nuestras promociones en productos y packs seleccionados.</p>
+        <a href="promos.html" class="btn-promos" style="display:inline-block;text-decoration:none;">Ver Promos</a>
+      </div>
+      <div class="promos-imagen-wrapper">
+        <img src="./assets/Promos/Promo3.png" alt="Promo" class="promos-imagen">
+      </div>
+      <div class="promos-badge">PACKS<br>Y PROMOS<br>EXCLUSIVAS</div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <span class="feature-label">Productos<br>de Calidad</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <span class="feature-label">Promos y<br>Packs</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <span class="feature-label">Compra<br>Segura</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <span class="feature-label">Envíos a<br>Todo el País</span>
+      </div>
+    </div>
+  </div>
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="home.html" class="nav-logo">Academia Del Mate</a>
+        <p>© 2026 Academia del Mate.<br>Todos los derechos reservados.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="home.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="promos.html">Promos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="productos.html">Mate</a></li>
+          <li><a href="productos.html">Yerba</a></li>
+          <li><a href="productos.html">Termos</a></li>
+          <li><a href="productos.html">Bombillas</a></li>
+          <li><a href="productos.html">Materas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul class="footer-contacto">
+          <li> laacademiadelmate@gmail.com</li>
+          <li> 11 1234 5678</li>
+          <li> Buenos Aires, Argentina</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      Hecho con  en Buenos Aires
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("welcome-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre-input").value.trim();
+      const errorEl = document.getElementById("welcome-error");
+
+      if (nombre.length < 2) {
+        errorEl.textContent = "Ingresá un nombre válido (mínimo 2 caracteres)";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      sessionStorage.setItem("nombreUsuario", nombre);
+      document.getElementById("bienvenida").style.display = "none";
+      document.getElementById("contenido-principal").style.display = "block";
+      document.getElementById("banner-saludo").innerHTML = `¡Bienvenidx, ${nombre}!<br>TODO PARA<br>TUS MEJORES<br>MOMENTOS`;
+    });
+    
+    if (sessionStorage.getItem("nombreUsuario")) {
+      document.getElementById("bienvenida").style.display = "none";
+      document.getElementById("contenido-principal").style.display = "block";
+      document.getElementById("banner-saludo").innerHTML = `¡Bienvenidx, ${sessionStorage.getItem("nombreUsuario")}!<br>TODO PARA<br>TUS MEJORES<br>MOMENTOS`;
+    }
+
+    function actualizarContadorCarrito() {
+      const carrito = JSON.parse(sessionStorage.getItem("carrito") || "[]");
+      const cartCount = document.getElementById("cart-count");
+      if (carrito.length > 0) {
+        const total = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+        cartCount.textContent = `(${total})`;
+        cartCount.style.display = "inline";
+      } else {
+        cartCount.style.display = "none";
+      }
+    }
+    actualizarContadorCarrito();
+  </script>
+
+</body>
+</html>

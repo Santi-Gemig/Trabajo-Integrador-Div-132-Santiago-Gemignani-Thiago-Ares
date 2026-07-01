@@ -1,0 +1,338 @@
+:root {
+  --verde: #3A5A40;
+  --verde-claro: #588157;
+  --beige: #F5EBE0;
+  --beige-oscuro: #E3D5CA;
+  --blanco: #FFFFFF;
+  --texto: #2C2C2C;
+  --texto-suave: #666;
+  --gris: #FAFAFA;
+  --footer-bg: #2C2C2C;
+  --msg-error-bg: #f8d7da;
+  --msg-error-color: #58151c;
+  --msg-error-border: #f1aeb5;
+  --msg-exito-bg: #d1e7dd;
+  --msg-exito-color: #0a3622;
+  --msg-exito-border: #a3cfbb;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1rem;
+  background: var(--beige);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+ul { list-style: none; padding: 0; margin: 0; }
+a { text-decoration: none; }
+
+/* ── HEADER ── */
+header {
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--verde);
+  padding: 0 5%;
+  width: 100%;
+}
+
+.logo { display: flex; align-items: center; }
+
+.nav-logo {
+  color: var(--blanco);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.enlaces {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.enlace a {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5rem 0;
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+}
+
+.enlace a:hover {
+  color: var(--blanco);
+  border-bottom-color: var(--beige);
+}
+
+#form-logout input {
+  background: transparent;
+  border: 2px solid var(--beige-oscuro);
+  color: var(--blanco);
+  padding: 0.5rem 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  border-radius: 4px;
+}
+
+#form-logout input:hover {
+  background: var(--beige-oscuro);
+  color: var(--verde);
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 5%;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--verde);
+  margin-bottom: 1.5rem;
+}
+
+hr { border: none; border-top: 1px solid var(--beige-oscuro); margin: 2rem 0; }
+
+/* ── PRODUCT CARDS ── */
+#contenedor-productos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.card-producto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 240px;
+  background: var(--blanco);
+  border: 2px solid var(--beige-oscuro);
+  border-radius: 12px;
+  padding: 1.2rem;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.card-producto:hover {
+  border-color: var(--verde-claro);
+  box-shadow: 0 4px 15px rgba(58,90,64,0.12);
+}
+
+.card-producto img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  margin-bottom: 0.8rem;
+}
+
+.card-producto h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--texto);
+  margin: 0 0 0.3rem;
+  text-align: center;
+}
+
+.card-producto p {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  margin: 0.15rem 0;
+}
+
+/* ── LIST VIEW (GET / PUT / DELETE) ── */
+#contenedor-productos ul { width: 100%; padding: 0; }
+
+.lista-producto {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--blanco);
+  border: 2px solid var(--beige-oscuro);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  width: 100%;
+}
+
+.lista-producto img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.lista-producto p {
+  font-size: 0.9rem;
+  margin: 0;
+  color: var(--texto);
+  flex: 1;
+}
+
+.lista-producto input[type="button"] {
+  background: var(--verde);
+  border: none;
+  color: var(--blanco);
+  padding: 0.6rem 1.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lista-producto input[type="button"]:hover {
+  background: var(--verde-claro);
+}
+
+/* ── FORMS ── */
+.form-productos {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.form-alta,
+#getProduct-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.form-alta label,
+#getProduct-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.form-alta input,
+.form-alta select,
+#getProduct-form input,
+#getProduct-form select {
+  padding: 10px 14px;
+  border: 2px solid var(--beige-oscuro);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  background: var(--blanco);
+  color: var(--texto);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-alta input:focus,
+.form-alta select:focus,
+#getProduct-form input:focus {
+  border-color: var(--verde);
+}
+
+.form-alta input[type="submit"],
+#getProduct-form input[type="submit"] {
+  background: var(--verde);
+  border: 2px solid var(--verde);
+  color: var(--blanco);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  padding: 12px 20px;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+
+.form-alta input[type="submit"]:hover,
+#getProduct-form input[type="submit"]:hover {
+  background: var(--verde-claro);
+  border-color: var(--verde-claro);
+}
+
+/* ── MESSAGES ── */
+.mensaje {
+  border-radius: 6px;
+  margin-top: 20px;
+  padding: 15px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.mensaje-error {
+  color: var(--msg-error-color);
+  background-color: var(--msg-error-bg);
+  border: 1px solid var(--msg-error-border);
+}
+
+.mensaje-exito {
+  color: var(--msg-exito-color);
+  background-color: var(--msg-exito-bg);
+  border: 1px solid var(--msg-exito-border);
+}
+
+/* ── LOGIN SPECIFIC ── */
+main.form-productos {
+  max-width: 420px;
+  margin: 80px auto;
+  text-align: center;
+}
+
+main.form-productos .form-alta {
+  max-width: 380px;
+  text-align: left;
+}
+
+.form-alta label:first-of-type {
+  margin-top: 1rem;
+}
+
+/* ── FOOTER OVERRIDES ── */
+footer {
+  background: var(--footer-bg);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 20px 5%;
+  font-size: 0.8rem;
+}
+
+/* ── ADD IMG BORDER TO OVERRIDE SAKURA ── */
+img { border-radius: 6px; }
+
+/* ── NO PRODUCTS ── */
+#contenedor-productos > p {
+  width: 100%;
+  color: var(--texto-suave);
+  font-size: 1rem;
+}
+
+/* ── SAKURA OVERRIDE: suppress dark theme bleed ── */
+a { color: inherit; }
+a:hover { text-decoration: none; }
+h1, h3, h4, h5, h6 { color: inherit; }
+input, select, textarea { color: var(--texto); }
+p { color: var(--texto); }
+blockquote, pre, code { background: transparent; }

@@ -1,0 +1,59 @@
+<%- include("partials/head.ejs") %>
+<%- include("partials/header.ejs") %>
+
+<main>
+    <section class="form-productos">
+        <h2>Crear producto</h2>
+
+        <form id="postProduct-form" class="form-alta">
+            <label for="nameProd">Nombre</label>
+            <input type="text" name="nombre" id="nameProd" required>
+
+            <label for="imageProd">URL de imagen</label>
+            <input type="text" name="imagen" id="imageProd" required>
+
+            <label for="categoryProd">Categoría</label>
+            <select name="categoria" id="categoryProd" required>
+                <option value="mate">Mate</option>
+                <option value="yerba">Yerba</option>
+                <option value="termo">Termo</option>
+                <option value="bombilla">Bombilla</option>
+                <option value="matera">Matera</option>
+            </select>
+
+            <label for="priceProd">Precio</label>
+            <input type="number" name="precio" id="priceProd" step="0.01" required>
+
+            <div>
+                <input type="submit" value="Crear producto">
+            </div>
+        </form>
+
+        <hr>
+
+        <h2>Crear usuario</h2>
+
+        <form id="postUser-form" class="form-alta">
+            <label for="nameUser">Nombre</label>
+            <input type="text" name="nameUser" id="nameUser" required>
+
+            <label for="emailUser">Email</label>
+            <input type="email" name="emailUser" id="emailUser" required>
+
+            <label for="passUser">Password</label>
+            <input type="text" name="passUser" id="passUser" required>
+
+            <div>
+                <input type="submit" value="Crear usuario">
+            </div>
+        </form>
+    </section>
+
+    <section class="seccion-productos">
+        <div id="contenedor-productos"></div>
+    </section>
+</main>
+
+<script src="/js/post.js"></script>
+
+<%- include("partials/footer.ejs") %>

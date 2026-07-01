@@ -1,0 +1,23 @@
+<%- include("partials/head.ejs") %>
+
+<main class="form-productos">
+    <h2><%= about %></h2>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <p class="mensaje mensaje-error"><%= error %></p>
+    <% } %>
+
+    <form class="form-alta" action="/login" method="POST">
+        <label for="emailUser">Email</label>
+        <input type="email" name="email" id="emailUser" required>
+
+        <label for="passwordUser">Contraseña</label>
+        <input type="password" name="password" id="passwordUser" required>
+
+        <div>
+            <input type="submit" value="Ingresar">
+        </div>
+    </form>
+</main>
+
+<%- include("partials/footer.ejs") %>
