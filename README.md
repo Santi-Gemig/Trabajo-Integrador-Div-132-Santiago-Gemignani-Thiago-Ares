@@ -29,19 +29,6 @@ TP Integrador/
 └── assets/                  ← Imágenes del proyecto
 ```
 
-## Instalación
-
-1. Crear la base de datos con `backend/database.sql`
-2. Configurar `.env` en `backend/` con los datos de conexión
-3. `cd backend && npm install`
-4. `npm start` — servidor en `http://localhost:3000`
-
-## Admin
-
-- URL: `http://localhost:3000/login`
-- Email: `admin@academiadelmate.com`
-- Contraseña: `admin123`
-
 ## Autores
 
 - Santiago Gemignani
